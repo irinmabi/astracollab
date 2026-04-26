@@ -1,0 +1,42 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <form method="post">
+        {% csrf_token %}
+        <button type="submit">search</button>
+        <input type="text" name="'search">
+    </form> -->
+    <center>
+        <h2>Member details</h2>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Date of Birth</th>
+            <th>Contact no.</th>
+            <th>Login Id</th>
+           
+        </tr>
+        
+        {% for i in user2 %}
+        <tr>
+            <td>{{i.name}}</td>
+            <td>{{i.gender}}</td>
+            <td>{{i.Date_of_birth}}</td>
+            <td>{{i.contact_no}}</td>
+            <td>{{i.login_id.email}}</td>
+            
+            <td><a href='task_allocate'>allocate</a></td>
+            <td><a href="task_view">view task</a></td>
+            <td><a href="task_progress">view progress</a></td>                         
+        </tr>
+        {% endfor %}
+        
+    </table>
+</center>
+</body>
+</html>

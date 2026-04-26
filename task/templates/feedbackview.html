@@ -1,0 +1,29 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+    <hl>Feedback</hl>
+    <table border="1">
+        <tr>
+            
+            <th>Feedback</th>
+            <th>Login id</th>
+            <th>Current date</th>
+            
+        </tr>
+        {% for i in user %}
+        <tr>
+            <th>{{i.feedback}}</th>
+            <th>{{i.login_id}}</th>
+            <th>{{i.current_date}}</th>
+            <th><a href="{% url 'editfeedback' i.id %}">edit</a></th>
+            <th><a href="{% url 'deletefeedback' i.id %}">delete</a></th>
+        </tr>
+        {% endfor %}
+    </table>
+    </center>
+</body>

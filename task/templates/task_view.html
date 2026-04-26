@@ -1,0 +1,39 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+    <hl>Task Allocated</hl>
+    <table border="1">
+        <tr>
+            <th>Task name</th>
+            <th>Description</th>
+            <th>End date</th>
+            <th>Member id</th>
+            <th>Leader id</th>
+            <th>Current date</th>
+            <th>Complete status</th>
+        </tr>
+        {% for i in user4 %}
+        <tr>
+            <th>{{i.task_name}}</th>
+            <th>{{i.description}}</th>
+            <th>{{i.end_date}}</th>
+            <th>{{i.teamleader_id}}</th>
+            <th>{{i.member_id}}</th>
+            <th>{{i.current_date}}</th>
+            <td>
+                {% if i.complete_status == 1 %}   
+                    cancelled
+                {% endif %}
+            </td>
+            <th><a href="{% url 'edit' i.id %}">edit</a></th>
+            <th><a href="{% url 'delete' i.id %}">delete</a></th>
+        </tr>
+        {% endfor %}
+    </table>
+    </center>
+</body>

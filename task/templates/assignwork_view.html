@@ -1,0 +1,33 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+    <hl>Feedback</hl>
+    <table border="1">
+        <tr>
+            
+            <th>Work type</th>
+            <th>Reqirement</th>
+            <th>Current date</th>
+            <th>Freelance id</th>
+            
+        </tr>
+        {% for i in user %}
+        <tr>
+            <th>{{i.work_type}}</th>
+            <th>{{i.requirement}}</th>
+            <th>{{i.current_date}}</th>
+            <th>{{i.freelance_id}}</th>
+            <th><a href="{% url 'accept' i.id %}">accept</a></th>
+            <th><a href="{% url 'reject' i.id %}">reject</a></th>
+            <th><a href="notifications">send notification</a></th>
+            <th><a href="{% url 'progress_freelance' i.id %}">Progress</a></th>
+        </tr>
+        {% endfor %}
+    </table>
+    </center>
+</body>

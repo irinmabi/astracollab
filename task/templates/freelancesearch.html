@@ -1,0 +1,41 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+    <hl>Freelance</hl>
+    <form method="get">
+        {% csrf_token %}
+        <input type="text" name="search">
+        <button type="submit">search</button>
+    </form>
+    <table border="1">
+        <tr>
+            
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Age</th>
+            <th>Contact no.</th>
+            <th>Area involved</th>
+            <th>Email</th>
+            
+        </tr>
+        {% for i in fsearch %}
+        <tr>
+        
+            <td>{{i.name}}</td>
+            <td>{{i.gender}}</td>
+            <td>{{i.age}}</td>
+            <td>{{i.contact_no}}</td>
+            <td>{{i.area_involved}}</td>
+            <td>{{i.login_id.email}}</td>
+            <th><a href="{% url 'assignworkfreelance' i.id %}">assign work</a></th>
+            
+        </tr>
+        {% endfor %}
+    </table>
+    </center>
+</body>

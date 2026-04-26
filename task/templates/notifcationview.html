@@ -1,0 +1,28 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+    <hl>Notification</hl>
+    <table border="1">
+        <tr>
+            
+            <th>Notification</th>
+            <th>Current date</th>
+            
+            
+        </tr>
+        {% for i in user %}
+        <tr>
+            <th>{{i.notifications}}</th>
+            <th>{{i.current_date}}</th>
+            <!-- <th><a href="{% url 'edit' i.id %}">accept</a></th>
+            <th><a href="{% url 'reject' i.id %}">reject</a></th> -->
+        </tr>
+        {% endfor %}
+    </table>
+    </center>
+</body>

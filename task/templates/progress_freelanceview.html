@@ -1,0 +1,30 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+    <hl>Progress view</hl>
+    <table border="1">
+        <tr>
+            
+            <th>Work id</th>
+            <th>Progress</th>
+            <th>Freelance id</th>
+            <th>currrent date</th>
+            
+        </tr>
+        {% for i in user %}
+        <tr>
+            <th>{{i.work_id}}</th>
+            <th>{{i.progress}}</th>
+            <th>{{i.freelance_id}}</th>
+            <th>{{i.current_date}}</th>
+            
+        </tr>
+        {% endfor %}
+    </table>
+    </center>
+</body>
