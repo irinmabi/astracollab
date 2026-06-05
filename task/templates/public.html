@@ -1,19 +1,284 @@
+{% extends 'regheader.html' %}
+{% block content %}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Public Registration</title>
+    <style>
+        /* body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        } */
+        .container_yu {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        small {
+            display: block;
+            margin-top: 5px;
+        }
+        .error {
+            color: red;
+        }
+        .success {
+            color: green;
+        }
+        .btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .form-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+    </style>
 </head>
 <body>
-    <center>
-    <hl>Public Register</hl>
-    <form method="post">
-        {% csrf_token %}
-        {{ form1.as_p }}
-        {{ form2.as_p }}
-        <button type="submit">submit</button>
-    </form>
-    
-    </center>
+    <div class="container_yu">
+        <h1>Public Registration</h1>
+        
+        <form method="post" id="registrationForm">
+            {% csrf_token %}
+            
+            <div class="form-section">
+                <h2>Login Information</h2>
+                
+                <div class="form-group">
+                    <label for="id_email">Email:</label>
+                    {{ form2.email }}
+                    <small id="emailFeedback"></small>
+                    {% if form2.email.errors %}
+                        <small class="error">{{ form2.email.errors.0 }}</small>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_password">Password:</label>
+                    {{ form2.password }}
+                    <small id="passwordFeedback"></small>
+                    {% if form2.password.errors %}
+                        <small class="error">{{ form2.password.errors.0 }}</small>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2>Personal Information</h2>
+                
+                <div class="form-group">
+                    <label for="id_name">Full Name:</label>
+                    {{ form1.name }}
+                    <small id="nameFeedback"></small>
+                    {% if form1.name.errors %}
+                        <small class="error">{{ form1.name.errors.0 }}</small>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_address">Address:</label>
+                    {{ form1.address }}
+                    {% if form1.address.errors %}
+                        <small class="error">{{ form1.address.errors.0 }}</small>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_district">District:</label>
+                    {{ form1.district }}
+                    <small id="districtFeedback"></small>
+                    {% if form1.district.errors %}
+                        <small class="error">{{ form1.district.errors.0 }}</small>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_city">City:</label>
+                    {{ form1.city }}
+                    <small id="cityFeedback"></small>
+                    {% if form1.city.errors %}
+                        <small class="error">{{ form1.city.errors.0 }}</small>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_contact_no">Contact Number:</label>
+                    {{ form1.contact_no }}
+                    <small id="contactFeedback"></small>
+                    {% if form1.contact_no.errors %}
+                        <small class="error">{{ form1.contact_no.errors.0 }}</small>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <button type="submit" class="btn">Register</button>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const validators = [];
+            
+            // Reusable validation function
+            function handleValidation(input, pattern, validMsg, invalidMsg, feedbackId) {
+                const feedback = document.getElementById(feedbackId);
+                
+                function validate() {
+                    const value = input.value.trim();
+                    if (!value) {
+                        feedback.textContent = '❌ This field is required';
+                        feedback.className = 'error';
+                        return false;
+                    } else if (pattern && !pattern.test(value)) {
+                        feedback.textContent = '❌ ' + invalidMsg;
+                        feedback.className = 'error';
+                        return false;
+                    } else {
+                        feedback.textContent = '✅ ' + validMsg;
+                        feedback.className = 'success';
+                        return true;
+                    }
+                }
+                
+                input.addEventListener('input', validate);
+                input.addEventListener('blur', validate);
+                validators.push(validate);
+            }
+            
+            // Email validation
+            const emailInput = document.querySelector('#id_email');
+            if (emailInput) {
+                handleValidation(
+                    emailInput,
+                    /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                    'Valid email address',
+                    'Enter a valid email address',
+                    'emailFeedback'
+                );
+            }
+            
+            // Password validation
+            const passwordInput = document.querySelector('#id_password');
+            if (passwordInput) {
+                handleValidation(
+                    passwordInput,
+                    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/,
+                    'Strong password',
+                    'Password must be at least 8 characters, include uppercase, lowercase, a number, and a special character',
+                    'passwordFeedback'
+                );
+            }
+            
+            // Name validation
+            const nameInput = document.querySelector('#id_name');
+            if (nameInput) {
+                handleValidation(
+                    nameInput,
+                    /^[A-Za-z ]+$/,
+                    'Valid name',
+                    'Name must contain only letters and spaces',
+                    'nameFeedback'
+                );
+            }
+            
+            // Contact number validation
+            const contactInput = document.querySelector('#id_contact_no');
+            if (contactInput) {
+                handleValidation(
+                    contactInput,
+                    /^\d{10}$/,
+                    'Valid phone number',
+                    'Enter a valid 10-digit phone number',
+                    'contactFeedback'
+                );
+            }
+            
+            // Required fields validation
+            const requiredFields = [
+                { input: document.querySelector('#id_district'), feedbackId: 'districtFeedback' },
+                { input: document.querySelector('#id_city'), feedbackId: 'cityFeedback' }
+            ];
+            
+            requiredFields.forEach(field => {
+                if (field.input) {
+                    const feedback = document.getElementById(field.feedbackId);
+                    
+                    function validate() {
+                        if (field.input.value.trim() === '') {
+                            feedback.textContent = '❌ This field is required';
+                            feedback.className = 'error';
+                            return false;
+                        } else {
+                            feedback.textContent = '✅ Valid';
+                            feedback.className = 'success';
+                            return true;
+                        }
+                    }
+                    
+                    field.input.addEventListener('input', validate);
+                    field.input.addEventListener('blur', validate);
+                    validators.push(validate);
+                }
+            });
+            
+            // Form submission
+            const form = document.getElementById('registrationForm');
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    let isValid = true;
+                    validators.forEach(validateFn => {
+                        if (!validateFn()) isValid = false;
+                    });
+                    
+                    if (!isValid) {
+                        e.preventDefault();
+                        alert("❌ Please fill all required fields and fix validation errors.");
+                    }
+                });
+            }
+        });
+    </script>
 </body>
 </html>
+{% endblock %}

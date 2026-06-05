@@ -1,0 +1,107 @@
+{% extends 'headerleader.html' %}
+{% block content %}
+{% load custom_tags %}
+{% load static %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Team Performance Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .dashboard-container {
+            max-width: 1000px;
+            margin: auto;
+        }
+        .card {
+            border-radius: 15px;
+        }
+        .chart-box {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+        }
+        .chart-title {
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="container py-5 dashboard-container">
+    <h2 class="text-center text-success mb-4">📈 Team Performance Dashboard</h2>
+
+    <div class="chart-box">
+        <div class="chart-title text-primary">Performance Scores (out of 100)</div>
+        <canvas id="scoreChart" height="100"></canvas>
+    </div>
+
+    <div class="row">
+        {% for member in chart_data %}
+            <div class="col-md-6">
+                <div class="card mb-4 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">{{ member.name }}</h5>
+                        <p><strong>Performance Score:</strong> {{ member.score }}</p>
+                        <p><strong>Tasks Completed:</strong> {{ member.tasks_completed }}</p>
+                        <p><strong>Avg Completion Time:</strong> {{ member.avg_days }} days</p>
+                        <div class="progress mt-3">
+                            <div class="progress-bar bg-success" role="progressbar"
+                                 style="width: {{ member.score }}%;" aria-valuenow="{{ member.score }}"
+                                 aria-valuemin="0" aria-valuemax="100">{{ member.score }}%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    const ctx = document.getElementById('scoreChart').getContext('2d');
+    const chartData = {
+        labels: [{% for m in chart_data %}"{{ m.name }}",{% endfor %}],
+        datasets: [{
+            label: 'Performance Score',
+            data: [{% for m in chart_data %}{{ m.score }},{% endfor %}],
+            backgroundColor: 'rgba(40, 167, 69, 0.7)',
+            borderColor: 'rgba(40, 167, 69, 1)',
+            borderWidth: 2,
+            borderRadius: 5,
+            barThickness: 30
+        }]
+    };
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: chartData,
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>
+
+
+{% endblock %}

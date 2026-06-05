@@ -1,33 +1,256 @@
+{% extends 'headerfreelance.html' %}
+{% block content %}
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Work Assigned</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f7ff;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        .work-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(52, 152, 219, 0.1);
+            border: 1px solid #d6e4f0;
+        }
+        
+        .work-header {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #2980b9;
+            text-align: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e0e7ed;
+        }
+        
+        .work-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .work-table thead {
+            background-color: #3498db;
+        }
+        
+        .work-table th {
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: white;
+            border-bottom: 2px solid #2980b9;
+        }
+        
+        .work-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e7ed;
+            vertical-align: middle;
+            background-color: white;
+        }
+        
+        .work-table tbody tr:nth-child(even) td {
+            background-color: #f8fbfe;
+        }
+        
+        .work-table tbody tr:hover td {
+            background-color: #e1f0fa;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-accepted {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-payed {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .action-btn {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 2px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+        
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+            border-color: #2980b9;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 5px rgba(41, 128, 185, 0.2);
+        }
+        
+        .btn-light {
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            border: 1px solid #d6e4f0;
+        }
+        
+        .btn-light:hover {
+            background-color: #e2e6ea;
+        }
+        
+        .btn-success {
+            background-color: #2ecc71;
+            color: white;
+            border-color: #27ae60;
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        
+        @media (max-width: 992px) {
+            .work-container {
+                padding: 1rem;
+            }
+            
+            .work-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
 <body>
-    <center>
-    <hl>Feedback</hl>
-    <table border="1">
-        <tr>
-            
-            <th>Work type</th>
-            <th>Reqirement</th>
-            <th>Current date</th>
-            <th>Freelance id</th>
-            
-        </tr>
-        {% for i in user %}
-        <tr>
-            <th>{{i.work_type}}</th>
-            <th>{{i.requirement}}</th>
-            <th>{{i.current_date}}</th>
-            <th>{{i.freelance_id}}</th>
-            <th><a href="{% url 'accept' i.id %}">accept</a></th>
-            <th><a href="{% url 'reject' i.id %}">reject</a></th>
-            <th><a href="notifications">send notification</a></th>
-            <th><a href="{% url 'progress_freelance' i.id %}">Progress</a></th>
-        </tr>
-        {% endfor %}
-    </table>
-    </center>
+    <div class="work-container">
+        <h1 class="work-header">Work Assigned</h1>
+        <table class="work-table">
+            <thead>
+                <tr>
+                    <th>Work Type</th>
+                    <th>Requirement</th>
+                    <th>Date</th>
+                    <th>Freelancer</th>
+                    <th>Acceptance</th>
+                    <th>Progress</th>
+                    <th>Payment</th>
+                    <th>Work Submission</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in user %}
+                <tr>
+                    <td>{{ i.work_type }}</td>
+                    <td>{{ i.requirement }}</td>
+                    <td>{{ i.current_date }}</td>
+                    <td>{{ i.freelance_id }}</td>
+                    
+                    <td>
+                        <div class="btn-group">
+                            {% if i.accept_status == 0 %}
+                                <a class="action-btn btn-primary" href="{% url 'accept' i.id %}">Accept</a>
+                                <a class="action-btn btn-light" href="{% url 'reject' i.id %}">Reject</a>
+                            {% elif i.accept_status == 1 %}
+                                <span class="status status-accepted">Accepted</span>
+                            {% else %}
+                                <span class="status status-rejected">Rejected</span>
+                            {% endif %}
+
+                            {% if i.accept_status == 1 %}
+                            <a class="action-btn btn-primary" href="{% url 'f_invoice' i.id %}">send invoice</a>
+                            {% elif i.accept_status == 2 %}
+                                <span class="status status-accepted">Pejected</span>
+                            {% else %}
+                                <span class="status status-pending">Pending</span>
+                            {% endif %}
+                        </div>
+                         
+                    </td>
+                    
+                    <td>
+                        <div class="btn-group">
+                          
+                            {% if i.paccept_status == 1 %}
+                                <a class="action-btn btn-primary" href="{% url 'progress_freelance' i.id %}">Update</a>
+                                <a class="action-btn btn-light" href="{% url 'progress_freelanceview' i.id %}">View</a>
+                            {% else %}
+                                <span class="status status-pending">Pending</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                    
+                    <td>
+                        <div class="btn-group">
+                            {% if i.paccept_status == 1 %}
+                                <!-- <a class="action-btn btn-primary" href="{% url 'amount' i.id %}">Request</a> -->
+                                {% if i.payment_status == 1 %}
+                                    <span class="status status-payed">Paid</span>
+                                {% else %}
+                                    <span class="status status-pending">Pending</span>
+                                {% endif %}
+                            {% else %}
+                                <span class="status status-pending">N/A</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                    
+                    <td>
+                        <div class="btn-group">
+                            {% if i.paccept_status == 1 %}
+                                <a class="action-btn btn-success" href="{% url 'workupload' i.id %}">Upload</a>
+                                {% if i.work_upload %}
+                                    <a class="action-btn btn-light" href="upload_workfreelanceview/{{i.id}}">View</a>
+                                {% else %}
+                                    <span class="status status-pending">Pending</span>
+                                {% endif %}
+                            {% else %}
+                                <span class="status status-pending">pending</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </body>
+</html>
+{% endblock %}

@@ -1,36 +1,222 @@
+{% extends 'headermember.html' %}
+{% block content %}
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Your Tasks</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary: #1e40af;
+            --accent: #60a5fa;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --danger: #dc2626;
+            --warning: #f59e0b;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark);
+            line-height: 1.5;
+        }
+        
+        .tasks-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tasks-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0.5rem;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+        
+        .tasks-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            text-align: center;
+        }
+        
+        .tasks-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tasks-table thead tr {
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            color: white;
+        }
+        
+        .tasks-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 500;
+        }
+        
+        .tasks-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--light-gray);
+            vertical-align: middle;
+        }
+        
+        .tasks-table tbody tr {
+            transition: all 0.2s;
+        }
+        
+        .tasks-table tbody tr:nth-of-type(even) {
+            background-color: rgba(241, 245, 249, 0.5);
+        }
+        
+        .tasks-table tbody tr:last-of-type {
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .tasks-table tbody tr:hover {
+            background-color: rgba(96, 165, 250, 0.1);
+        }
+        
+        .action-btn {
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+            margin: 2px;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .primary-btn {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .primary-btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .light-btn {
+            background-color: var(--light-gray);
+            color: var(--dark);
+        }
+        
+        .light-btn:hover {
+            background-color: #d1d5db;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .success-btn {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .success-btn:hover {
+            background-color: #0d9b6c;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .status-text {
+            font-weight: 500;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        
+        .status-completed {
+            color: var(--success);
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+        
+        .status-pending {
+            color: var(--warning);
+            background-color: rgba(245, 158, 11, 0.1);
+        }
+        
+        .date-warning {
+            color: var(--danger);
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .tasks-container {
+                padding: 1rem;
+                margin: 1rem;
+            }
+            
+            .tasks-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
 </head>
 <body>
-    <center>
-    <hl>Taskboard</hl>
-    <!-- <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-       
-         <button type="submit">submit</button> 
-    </form> -->
-    <table border="1">
-        <tr>
-            <th>Task name</th>
-            <th>Description</th>
-            <th>End date</th>
-            
-        </tr>  
-           
-        {% for i in user %}
-        <tr>
-            <td>{{i.task_name}}</td>
-            <td>{{i.description}}</td>
-            <td>{{i.end_date}}</td>
-            <td><a href="{% url 'complete' i.id %}">complete</a></td>
-            <td><a href="updateprogress">Update progress</a></td>
-        </tr>
-        {% endfor %}
-    </table>
-    </center>
+    <div class="tasks-container">
+        <h1 class="tasks-title">Your Tasks</h1>
+        <div class="table-container">
+            <table class="tasks-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Task Name</th>
+                        <th>Description</th>
+                        <th>End Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in user %}
+                    <tr>
+                        <td>{{i.member_id}}</td>
+                        <td>{{i.work}}</td>
+                        <td>{{i.task}}</td>
+                        <td {% if i.end_date < today %}class="date-warning"{% endif %}>{{i.end_date}}</td>
+                        <td>
+                            <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+                                <a class="action-btn light-btn" href="{% url 'updateprogress' i.id %}">Update Progress</a>
+                                {% if i.complete_status == 0 %}
+                                    <a class="action-btn success-btn" href="{% url 'complete' i.id %}">Mark Complete</a>
+                                {% else %}
+                                    <span class="status-text status-completed">Completed</span>
+                                {% endif %}
+                                <a class="action-btn primary-btn" href="{% url 'm_workupload' i.id %}">Upload Work</a>
+                                <a class="action-btn light-btn" href="{% url 'm_workmodificationview' i.id %}">Modifications</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 </body>
 </html>
+{% endblock %}

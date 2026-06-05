@@ -1,0 +1,228 @@
+{% extends 'headercompany.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Staff</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary: #1e40af;
+            --accent: #60a5fa;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --danger: #dc2626;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark);
+            line-height: 1.5;
+            padding: 1rem;
+        }
+        
+        .staff-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .staff-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0.5rem;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+        
+        .staff-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            text-align: center;
+        }
+        
+        .staff-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .staff-table thead tr {
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            color: white;
+            text-align: left;
+        }
+        
+        .staff-table th,
+        .staff-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--light-gray);
+            vertical-align: middle;
+        }
+        
+        .staff-table tbody tr {
+            transition: all 0.2s;
+        }
+        
+        .staff-table tbody tr:nth-of-type(even) {
+            background-color: rgba(241, 245, 249, 0.5);
+        }
+        
+        .staff-table tbody tr:last-of-type {
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .staff-table tbody tr:hover {
+            background-color: rgba(96, 165, 250, 0.1);
+        }
+        
+        .action-btn {
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+            margin: 2px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .accept-btn {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .accept-btn:hover {
+            background-color: #0d9b6c;
+            transform: translateY(-1px);
+        }
+        
+        .reject-btn {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .reject-btn:hover {
+            background-color: #c5221f;
+            transform: translateY(-1px);
+        }
+        
+        .status-text {
+            font-weight: 500;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        
+        .status-accepted {
+            color: var(--success);
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+        
+        .status-rejected {
+            color: var(--danger);
+            background-color: rgba(220, 38, 38, 0.1);
+        }
+        
+        .status-pending {
+            color: #f59e0b;
+            background-color: rgba(245, 158, 11, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .staff-container {
+                padding: 1rem;
+                margin: 1rem;
+            }
+            
+            .staff-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="staff-container">
+        <h2 class="staff-title">Company Staff</h2>
+        <table class="staff-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Gender</th>
+                    <th>Designation</th>
+                    <th>Contact No.</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in user %}
+                <tr>
+                    <td>{{i.name}}</td>
+                    <td>{{i.gender}}</td>
+                    <td>{{i.designation}}</td>
+                    <td>{{i.contact_no}}</td>
+                    <td>{{i.login_id.email}}</td>
+                    <td>
+                        {% if i.login_id.accept_status == 0 %}
+                            <a class="action-btn accept-btn" href="{% url 'accept_c' i.login_id.id %}">Accept</a>
+                            <a class="action-btn reject-btn" href="{% url 'reject_c' i.login_id.id %}">Reject</a>
+                        {% elif i.login_id.accept_status == 1 %}
+                            <span class="status-text status-accepted">Accepted</span>
+                        {% elif i.login_id.accept_status == 2 %}
+                            <span class="status-text status-rejected">Rejected</span>
+                        {% else %}
+                            <span class="status-text status-pending">--</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add confirmation for reject actions
+            const rejectButtons = document.querySelectorAll('.reject-btn');
+            rejectButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (!confirm('Are you sure you want to reject this staff member?')) {
+                        e.preventDefault();
+                    }
+                });
+            });
+            
+            // Add confirmation for accept actions
+            const acceptButtons = document.querySelectorAll('.accept-btn');
+            acceptButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (!confirm('Are you sure you want to accept this staff member?')) {
+                        e.preventDefault();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+{% endblock %}

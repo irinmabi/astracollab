@@ -1,0 +1,187 @@
+{% extends 'headercompany.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Submissions</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary: #1e40af;
+            --accent: #60a5fa;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --danger: #dc2626;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark);
+            line-height: 1.5;
+            padding: 1rem;
+        }
+        
+        .work-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .work-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0.5rem;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+        
+        .work-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            text-align: center;
+        }
+        
+        .work-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .work-table thead tr {
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            color: white;
+            text-align: left;
+        }
+        
+        .work-table th,
+        .work-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--light-gray);
+            vertical-align: middle;
+        }
+        
+        .work-table tbody tr {
+            transition: all 0.2s;
+        }
+        
+        .work-table tbody tr:nth-of-type(even) {
+            background-color: rgba(241, 245, 249, 0.5);
+        }
+        
+        .work-table tbody tr:last-of-type {
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .work-table tbody tr:hover {
+            background-color: rgba(96, 165, 250, 0.1);
+        }
+        
+        .download-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .download-link:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+        
+        .download-link::before {
+            content: "↓";
+            font-size: 0.9em;
+        }
+        
+        .no-file {
+            color: var(--gray);
+            font-style: italic;
+        }
+        
+        .action-btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .action-btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .work-container {
+                padding: 1rem;
+                margin: 1rem;
+            }
+            
+            .work-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="work-container">
+        <h2 class="work-title">Work Submissions</h2>
+        <table class="work-table">
+            <thead>
+                <tr>
+                    <th>Work Type</th>
+                    <th>Requirement</th>
+                    <th>Uploaded Work</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in user %}
+                <tr>
+                    <td>{{i.work_type}}</td>
+                    <td>{{i.requirement}}</td>
+                    <td>
+                        {% if i.work_upload %}
+                            <a href="{{ i.work_upload.url }}" class="download-link" download>Download</a>
+                        {% else %}
+                            <span class="no-file">No file</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a class="action-btn" href="{% url 'c_workmodificationview' i.id %}">Modify</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+{% endblock %}

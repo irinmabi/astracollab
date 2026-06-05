@@ -1,0 +1,193 @@
+{% extends 'headerfreelance.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .portfolio-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .portfolio-header {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+            text-align: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e0e7ed;
+        }
+        
+        .portfolio-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .portfolio-table thead {
+            background-color: #3498db;
+        }
+        
+        .portfolio-table th {
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: white;
+            border-bottom: 2px solid #2980b9;
+        }
+        
+        .portfolio-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e7ed;
+            vertical-align: middle;
+            background-color: white;
+        }
+        
+        .portfolio-table tbody tr {
+            transition: background-color 0.2s;
+        }
+        
+        .portfolio-table tbody tr:nth-child(even) td {
+            background-color: #f0f7fc;
+        }
+        
+        .portfolio-table tbody tr:hover td {
+            background-color: #e1f0fa;
+        }
+        
+        .portfolio-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .portfolio-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid #d6e4f0;
+        }
+        
+        .no-image {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        .work-url {
+            color: #2980b9;
+            text-decoration: none;
+            word-break: break-all;
+        }
+        
+        .work-url:hover {
+            text-decoration: underline;
+            color: #1a5276;
+        }
+        
+        .action-btn {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 2px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        
+        .edit-btn {
+            background-color: #3498db;
+            color: white;
+            border: 1px solid #2980b9;
+        }
+        
+        .edit-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .delete-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: 1px solid #c0392b;
+        }
+        
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .description-cell {
+            max-width: 300px;
+            word-wrap: break-word;
+        }
+        
+        @media (max-width: 992px) {
+            .portfolio-container {
+                padding: 1rem;
+            }
+            
+            .portfolio-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="portfolio-container">
+        <h1 class="portfolio-header">My Portfolio</h1>
+        <table class="portfolio-table">
+            <thead>
+                <tr>
+                    <th>Work Category</th>
+                    <th>URL</th>
+                    <th>Image</th>
+                    <th>Description</th>
+                    <th>Freelancer</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in user %}
+                <tr>
+                    <td>{{i.work_category}}</td>
+                    <td>
+                        {% if i.url %}
+                            <a href="{{i.url}}" class="work-url" target="_blank">{{i.url|truncatechars:30}}</a>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if i.image %}
+                            <img src="media/{{ i.image }}" class="portfolio-image" alt="Portfolio work">
+                        {% else %}
+                            <span class="no-image">No image</span>
+                        {% endif %}
+                    </td>
+                    <td class="description-cell">{{i.description|default:"-"}}</td>
+                    <td>{{i.freelance_id}}</td>
+                    <td>
+                        <a href="{% url 'editportfolio' i.id %}" class="action-btn edit-btn">Edit</a>
+                        <a href="{% url 'deleteportfolio' i.id %}" class="action-btn delete-btn">Remove</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+{% endblock %}

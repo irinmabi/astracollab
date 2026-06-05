@@ -1,0 +1,135 @@
+{% extends 'headerfreelance.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Submissions</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f7ff;
+            color: #2c3e50;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .work-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(52, 152, 219, 0.1);
+            border: 1px solid #d6e4f0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.95rem;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #2980b9;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e7ed;
+            vertical-align: middle;
+            background-color: white;
+        }
+        
+        tr:nth-child(even) td {
+            background-color: #f8fbfe;
+        }
+        
+        tr:hover td {
+            background-color: #e1f0fa;
+        }
+        
+        .download-link {
+            color: #2980b9;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        .download-link:hover {
+            color: #1a5276;
+            text-decoration: underline;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        
+        .btn-light {
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            border: 1px solid #d6e4f0;
+        }
+        
+        .btn-light:hover {
+            background-color: #e2e6ea;
+        }
+        
+        .no-file {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .work-container {
+                padding: 15px;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="work-container">
+        <center>
+            <table border="1">
+                <tr>
+                    <th>Freelancer</th>
+                    <th>Work Type</th>
+                    <th>Uploaded Work</th>
+                    <th>Action</th>
+                </tr>
+                {% for i in user %}
+                <tr>
+                    <td>{{i.freelance_id}}</td>
+                    <td>{{i.work_type}}</td>
+                    <td>
+                        {% if i.work_upload %}
+                            <a class="download-link" href="../media/{{ i.work_upload }}" download>Download Work</a>
+                        {% else %}
+                            <span class="no-file">No file</span>
+                        {% endif %}
+                    </td>
+                    <td><a class="btn btn-light" href="{% url 'workmodificationview' i.id %}">Modification View</a></td>
+                </tr>
+                {% endfor %}
+            </table>
+        </center>
+    </div>
+</body>
+</html>
+{% endblock %}

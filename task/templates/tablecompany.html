@@ -1,0 +1,246 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+
+<!-- Mirrored from coderthemes.com/adminox/layouts/tables-datatable.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 11 Mar 2025 07:08:10 GMT -->
+<head>
+    <meta charset="utf-8" />
+    <title>Datatables | Adminox - Responsive Bootstrap 5 Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="A fully featured admin theme which can be used to build CRM, CMS, etc." name="description" />
+    <meta content="Coderthemes" name="author" />
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="{% static 'admin/assets/images/favicon.ico' %}">
+
+
+    <link rel="stylesheet" href="{% static 'admin/assets/vendor/datatables.net-bs5/css/dataTables.bootstrap5.min.css' %}">
+
+    <link rel="stylesheet" href="{% static 'admin/assets/vendor/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css' %}">
+    <link rel="stylesheet" href="{% static 'admin/assets/vendor/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css' %}">
+    <link rel="stylesheet" href="{% static 'admin/assets/vendor/datatables.net-select-bs5/css/select.bootstrap5.min.css'%}">
+
+
+
+    <!-- Vendor css -->
+    <link href="{% static 'admin/assets/css/vendor.min.css' %}" rel="stylesheet" type="text/css" />
+
+    <!-- App css -->
+    <link href="{% static 'admin/assets/css/app.min.css' %}" rel="stylesheet" type="text/css" id="app-style" />
+
+    <!-- Icons css -->
+    <link href="{% static 'admin/assets/css/icons.min.css' %}" rel="stylesheet" type="text/css" />
+
+    <!-- Theme Config Js -->
+    <script src="{% static 'admin/assets/js/config.js' %}"></script>
+</head>
+
+<body>
+    <!-- Begin page -->
+    <div class="wrapper">
+
+        
+        <!-- Sidenav Menu Start -->
+        <div class="sidenav-menu">
+
+            <!-- Brand Logo -->
+            
+
+            <!-- Sidebar Hover Menu Toggle Button -->
+            <button class="button-sm-hover">
+                <i class="ti ti-circle align-middle"></i>
+            </button>
+
+            <!-- Full Sidebar Menu Close Button -->
+            <button class="button-close-fullsidebar">
+                <i class="ti ti-x align-middle"></i>
+            </button>
+
+            <div data-simplebar>
+
+                <!--- Sidenav Menu -->
+                <ul class="side-nav">
+
+                    <li class="side-nav-title">Tables</li>
+
+                    
+
+                    
+                   
+                    
+
+                    
+
+                   
+                            <ul >
+                                <li class="side-nav-item">
+                                    <a href="teamleaderview" class="side-nav-link">
+                                        <span class="menu-text">Team Leader Table</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="memberview" class="side-nav-link">
+                                        <span class="menu-text">Team Member Table</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="publicview" class="side-nav-link">
+                                        <span class="menu-text">Public Table </span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="freelanceview" class="side-nav-link">
+                                        <span class="menu-text">Freelance Table </span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="companyview" class="side-nav-link">
+                                        <span class="menu-text">Company Table </span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="feedback_admin" class="side-nav-link">
+                                        <span class="menu-text">Feedback Table</span>
+                                    </a>
+                                </li>                       
+                            </ul>
+                       
+                   <li class="side-nav-title">
+                        <a href="logout" class="side-nav-link">
+                            <span class="menu-text text-light">logout</span>
+                        </a>
+                    </li> 
+
+                    
+                    
+                    
+
+                   
+                </ul>
+
+                <div class="clearfix"></div>
+            </div>
+        </div>
+        <!-- Sidenav Menu End -->
+
+        <!-- Topbar Start -->
+        <header class="app-topbar">
+            
+        </header>
+        <!-- Topbar End -->
+
+        
+
+        <!-- ============================================================== -->
+        <!-- Start Page Content here -->
+        <!-- ============================================================== -->
+
+        <div class="page-content">
+
+            <div class="page-container">
+
+                
+
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            
+
+                            <div class="card-body pt-2">
+                                <table id="datatable" class="table table-bordered dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                                    <thead>
+                                        <tr>
+                                           <th>Business category</th>
+                                            <th>Business name</th>
+                                            
+                                            <th>Contact no.</th>
+                                            <th>State</th>
+                                            <th>District</th>
+                                            <th>Email</th>
+                                        </tr>
+                                    </thead>
+
+
+                                    <tbody>
+                                        {% for i in user1 %}
+                                        <tr>
+                                            
+                                            <td>{{i.Business_category}}</td>
+                                            <td>{{i.Business_name}}</td>
+                                            <td>{{i.contact_no}}</td>
+                                            <td>{{i.State}}</td>
+                                            <td>{{i.District}}</td>
+                                            <td>{{i.login_id.email}}</td>
+                                            <td><a class="btn btn-dark"href="{% url 'admin_companydelete' i.id %}">remove</a></td> 
+                                        </tr>
+                                        {% endfor %}
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- end row -->
+                
+            </div> <!-- container -->
+
+
+            <!-- Footer Start -->
+            <footer class="footer">
+                <div class="page-container">
+                    <div class="row">
+                        <div class="col-md-6 text-center text-md-start">
+                            <p>By Irin Mariyam Abi (MCA, 2023-25)</p>
+                        </div>
+                        
+                    </div>
+                </div>
+            </footer>
+            <!-- end Footer -->
+
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- End Page content -->
+        <!-- ============================================================== -->
+
+    </div>
+    <!-- END wrapper -->
+
+    
+    <!-- Theme Settings -->
+    
+    <!-- Vendor js -->
+    <script src="{% static 'admin/assets/js/vendor.min.js' %}"></script>
+
+    <!-- App js -->
+    <script src="{% static 'admin/assets/js/app.js' %}"></script>
+
+
+
+    <script src="{% static 'admin/assets/vendor/datatables.net/js/dataTables.min.js' %}"></script>
+    <script src="{% static 'admin/assets/vendor/datatables.net-bs5/js/dataTables.bootstrap5.min.js' %}"></script>
+
+
+    <script src="{% static 'admin/assets/vendor/datatables.net-responsive/js/dataTables.responsive.min.js' %}"></script>
+    <script src="{% static 'admin/assets/vendor/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js' %}"></script>
+
+    <script src="{% static 'admin/assets/vendor/datatables.net-buttons/js/dataTables.buttons.min.js' %}"></script>
+    <script src="{% static 'admin/assets/vendor/datatables.net-buttons-bs5/js/buttons.bootstrap5.min.js' %}"></script>
+
+    <script src="{% static 'admin/assets/vendor/datatables.net-buttons/js/buttons.html5.min.js' %}"></script>
+    <script src="{% static 'admin/assets/vendor/datatables.net-buttons/js/buttons.print.min.js' %}"></script>
+
+    <script src="{% static 'admin/assets/vendor/datatables.net-keytable/js/dataTables.keyTable.min.js' %}"></script>
+    <script src="{% static 'admin/assets/vendor/datatables.net-select/js/dataTables.select.min.js' %}"></script>
+
+
+
+    <script src="{% static 'admin/assets/js/pages/table-gridjs.js' %}"></script>
+
+</body>
+
+
+<!-- Mirrored from coderthemes.com/adminox/layouts/tables-datatable.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 11 Mar 2025 07:09:03 GMT -->
+</html>

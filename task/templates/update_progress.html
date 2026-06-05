@@ -1,19 +1,183 @@
+{% extends 'headermember.html' %}
+{% block content %}
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Update Progress</title>
+    <style>
+        /* Modern form container */
+        .progress-form-wrapper {
+            max-width: 700px;
+            margin: 2rem auto;
+            padding: 2.5rem;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e6ed;
+        }
+
+        /* Form title styling */
+        .form-header {
+            color: #2d3748;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .form-header:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #4f46e5, #10b981);
+            border-radius: 3px;
+        }
+
+        /* Radio option cards */
+        .radio-card-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .radio-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .radio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            border-color: #c7d2fe;
+        }
+
+        .radio-card.selected {
+            background: #4f46e5;
+            color: white;
+            border-color: #4f46e5;
+        }
+
+        .radio-card input[type="radio"] {
+            display: none;
+        }
+
+        .radio-card label {
+            display: block;
+            cursor: pointer;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        /* Icon styling */
+        .progress-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            display: inline-block;
+        }
+
+        /* Submit button */
+        .submit-progress {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .submit-progress:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .progress-form-wrapper {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+            
+            .radio-card-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <!-- Include Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <center>
-    <hl>Update Progress</hl>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        
-        <button type="submit">submit</button>
-        
-    </form>
-    
-    </center>
+    <div class="progress-form-wrapper">
+        <h1 class="form-header">Update Your Progress</h1>
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="radio-card-group">
+                {% for choice in form.update_progress %}
+                <div class="radio-card {% if choice.data.selected %}selected{% endif %}">
+                    <div class="progress-icon">
+                        {% if choice.data.value == 'not_started' %}
+                        <i class="fas fa-hourglass-start"></i>
+                        {% elif choice.data.value == 'planning' %}
+                        <i class="fas fa-walking"></i>
+                        {% elif choice.data.value == 'in_progress' %}
+                        <i class="fas fa-running"></i>
+                        {% elif choice.data.value == 'almost_done' %}
+                        <i class="fas fa-fire"></i>
+                        {% elif choice.data.value == 'completed' %}
+                        <i class="fas fa-flag-checkered"></i>
+                        {% endif %}
+                    </div>
+                    {{ choice.tag }}
+                    <label for="{{ choice.id_for_label }}">{{ choice.choice_label }}</label>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <button type="submit" class="submit-progress">
+                <i class="fas fa-save"></i> Update Progress
+            </button>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.radio-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remove selected class from all cards
+                    cards.forEach(c => c.classList.remove('selected'));
+                    
+                    // Add selected class to clicked card
+                    this.classList.add('selected');
+                    
+                    // Find and check the radio input
+                    const radio = this.querySelector('input[type="radio"]');
+                    if (radio) {
+                        radio.checked = true;
+                    }
+                });
+            });
+        });
+    </script>
 </body>
+</html>
+{% endblock %}

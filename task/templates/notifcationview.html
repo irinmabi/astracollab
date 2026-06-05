@@ -1,28 +1,198 @@
+{% extends 'headerpublic.html' %}
+{% block content %}
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Notifications</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #dbeafe;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --light-gray: #f3f4f6;
+            --border-radius: 0.375rem;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark);
+            line-height: 1.5;
+        }
+        
+        .notifications-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem 1.5rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .notifications-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .notifications-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin: 0;
+        }
+        
+        .notifications-count {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--light-gray);
+        }
+        
+        .notifications-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9375rem;
+            min-width: 800px;
+        }
+        
+        .notifications-table thead tr {
+            background-color: var(--light);
+            text-transform: uppercase;
+            font-size: 0.8125rem;
+            letter-spacing: 0.05em;
+            color: var(--gray);
+        }
+        
+        .notifications-table th {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-weight: 500;
+        }
+        
+        .notifications-table td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--light-gray);
+            vertical-align: top;
+        }
+        
+        .notifications-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .notifications-table tbody tr:hover {
+            background-color: var(--primary-light);
+        }
+        
+        .notification-message {
+            color: var(--dark);
+            font-weight: 500;
+            line-height: 1.6;
+        }
+        
+        .date-cell {
+            white-space: nowrap;
+            color: var(--gray);
+            font-size: 0.875rem;
+        }
+        
+        .company-cell {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .company-badge {
+            background-color: var(--light);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--border-radius);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--primary);
+            border: 1px solid var(--light-gray);
+        }
+        
+        .empty-state {
+            padding: 3rem 1rem;
+            text-align: center;
+            color: var(--gray);
+        }
+        
+        .empty-state-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--light-gray);
+        }
+        
+        @media (max-width: 768px) {
+            .notifications-container {
+                padding: 1.25rem;
+                margin: 1rem;
+            }
+            
+            .notifications-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+    </style>
 </head>
 <body>
-    <center>
-    <hl>Notification</hl>
-    <table border="1">
-        <tr>
-            
-            <th>Notification</th>
-            <th>Current date</th>
-            
-            
-        </tr>
-        {% for i in user %}
-        <tr>
-            <th>{{i.notifications}}</th>
-            <th>{{i.current_date}}</th>
-            <!-- <th><a href="{% url 'edit' i.id %}">accept</a></th>
-            <th><a href="{% url 'reject' i.id %}">reject</a></th> -->
-        </tr>
-        {% endfor %}
-    </table>
-    </center>
+    <div class="notifications-container">
+        <div class="notifications-header">
+            <h1 class="notifications-title">Notifications</h1>
+            <div class="notifications-count">{{ user|length }} unread</div>
+        </div>
+        
+        <div class="table-container">
+            <table class="notifications-table">
+                <thead>
+                    <tr>
+                        <th>Message</th>
+                        <th>Date</th>
+                        <th>Company</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if user %}
+                        {% for i in user %}
+                        <tr>
+                            <td class="notification-message">{{ i.notifications }}</td>
+                            <td class="date-cell">{{ i.current_date }}</td>
+                            <td class="company-cell">
+                                <span class="company-badge">{{ i.login_id }}</span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="3" class="empty-state">
+                                <div class="empty-state-icon">📭</div>
+                                <p>No notifications found</p>
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 </body>
+</html>
+{% endblock %}

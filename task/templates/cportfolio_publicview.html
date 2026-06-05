@@ -1,0 +1,170 @@
+{% extends 'headerpublic.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Portfolio</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .portfolio-container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+        
+        .portfolio-header {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+            text-align: center;
+            padding-bottom: 1rem;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            padding: 0.5rem;
+        }
+        
+        .portfolio-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .no-image {
+            height: 200px;
+            background-color: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-style: italic;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .card-category {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #3498db;
+            margin: 0;
+        }
+        
+        .card-company {
+            font-size: 0.9rem;
+            background: #f1f1f1;
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            color: #555;
+        }
+        
+        .card-description {
+            color: #555;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        .card-url {
+            display: inline-block;
+            color: #2980b9;
+            text-decoration: none;
+            font-size: 0.9rem;
+            word-break: break-all;
+            margin-top: auto;
+            padding: 0.5rem 0;
+            border-top: 1px dashed #eee;
+        }
+        
+        .card-url:hover {
+            color: #1a5276;
+            text-decoration: underline;
+        }
+        
+        .card-url::before {
+            content: "🔗 ";
+        }
+        
+        @media (max-width: 768px) {
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-container {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="portfolio-container">
+        <h1 class="portfolio-header">Company Portfolio</h1>
+        <div class="portfolio-grid">
+            {% for i in user %}
+            <div class="portfolio-card">
+                {% if i.image %}
+                    <img src="/media/{{ i.image }}" class="card-image" alt="Portfolio work">
+                {% else %}
+                    <div class="no-image">No image available</div>
+                {% endif %}
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-category">{{i.work_category}}</h3>
+                        <span class="card-company">{{i.company_id}}</span>
+                    </div>
+                    <p class="card-description">
+                        {{i.description|default:"No description provided"}}
+                    </p>
+                    {% if i.url %}
+                        <a href="{{i.url}}" class="card-url" target="_blank">{{i.url|truncatechars:40}}</a>
+                    {% else %}
+                        <span class="card-url">No URL provided</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
+{% endblock %}

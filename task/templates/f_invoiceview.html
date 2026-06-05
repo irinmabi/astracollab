@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Freelance Invoice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .columns {
+            display: flex;
+            margin-bottom: 30px;
+        }
+        .column {
+            flex: 1;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f5f5f5;
+        }
+        .total {
+            text-align: right;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .work-details {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>FREELANCE INVOICE</h1>
+        <p>Date work requested: {{ current_date|date:"F d, Y" }}</p>
+    </div>
+
+    <div class="columns">
+        <div class="column">
+            <p><strong>From:</strong><br>
+            {{ freelancer.name }}<br>
+            (Freelancer)</p>
+        </div>
+        <div class="column">
+            <p><strong>To:</strong><br>
+            {{ company.Business_name }}<br>
+            (Company)</p>
+        </div>
+    </div>
+
+    <div class="work-details">
+        <p><strong>Work Type:</strong> {{ work_type }}</p>
+        <p><strong>Requirements:</strong> {{ requirement }}</p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Days Required</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ description }}</td>
+                <td>{{ ndays_require }}</td>
+                <td>${{ amount }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="total">
+        <p>Total Amount: ${{ amount }}</p>
+    </div>
+
+    <div style="margin-top: 40px; font-size: 12px; text-align: center; color: #777;">
+        <p>This is an automatically generated invoice. Please contact us for any discrepancies.</p>
+    </div>
+</body>
+</html>

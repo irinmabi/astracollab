@@ -1,0 +1,231 @@
+{% extends 'headercompany.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Assignments</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary: #1e40af;
+            --accent: #60a5fa;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #dc2626;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark);
+            line-height: 1.5;
+            padding: 1rem;
+        }
+        
+        .work-table-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .work-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .work-table thead th {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 500;
+        }
+        
+        .work-table tbody tr {
+            transition: background-color 0.2s;
+        }
+        
+        .work-table tbody tr:nth-child(even) {
+            background-color: var(--light);
+        }
+        
+        .work-table tbody tr:hover {
+            background-color: rgba(59, 130, 246, 0.05);
+        }
+        
+        .work-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background-color: #fef3c7;
+            color: var(--warning);
+        }
+        
+        .status-paid {
+            background-color: #d1fae5;
+            color: var(--success);
+        }
+        
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-size: 0.875rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            margin-right: 0.5rem;
+        }
+        
+        .progress-btn {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .progress-btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-1px);
+        }
+        
+        .payment-btn {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .payment-btn:hover {
+            background-color: #0d9f6e;
+            transform: translateY(-1px);
+        }
+        
+        .work-btn {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .work-btn:hover {
+            background-color: #3b76e0;
+            transform: translateY(-1px);
+        }
+        
+        .action-cell {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .work-table-container {
+                border-radius: 0;
+                margin: 0;
+                box-shadow: none;
+            }
+            
+            .work-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .action-cell {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+                margin-right: 0;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="work-table-container">
+        <table class="work-table">
+            <thead>
+                <tr>
+                    <th>Work Type</th>
+                    <th>Requirement</th>
+                    <th>Date</th>
+                    <th>Freelancer</th>
+                    <th>Company</th>
+                    <th>Amount</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in user %}
+                <tr>
+                    <td>{{i.work_type}}</td>
+                    <td>{{i.requirement}}</td>
+                    <td>{{i.current_date}}</td>
+                    <td>{{i.freelance_id}}</td>
+                    <td>{{i.company_id}}</td>
+                    <td>{{i.amount}}</td>
+                    <td class="action-cell">
+
+                        
+                        <a href="{% url 'download_freelance_invoice_pdf' i.id %}" class="action-btn progress-btn">Download invoice</a>
+                       
+                         {% if i.paccept_status == 0 %}
+                                <a class="action-btn progress-btn" href="{% url 'caccept' i.id %}">Accept</a>
+                                <a class="action-btn progress-btn" href="{% url 'creject' i.id %}">Reject</a>
+                            {% elif i.paccept_status == 1 %}
+                                <span class="status status-paid">Accepted</span>
+                            {% elif i.paccept_status == 2 %}
+                                <span class="status status-paid">Rejected</span>
+                            {% else %}
+                            <span class="status status-pending">Pending</span>
+                            {% endif %}
+
+                         {% if i.accept_status == 1 and i.paccept_status == 1 %}
+                        <a class="action-btn progress-btn" href="{% url 'progress_freelancepublicview' i.id %}">Progress</a>
+                        {% elif i.paccept_status == 2 %}
+                                <span class="status status-paid">Rejected</span>
+                            {% else %}
+                                <span class="status status-pending">progress pending</span>
+                            {% endif %}
+
+                        {% if i.payment_status == 0 and i.paccept_status == 1 %}
+                            <a class="action-btn payment-btn" href="{% url 'makepayment' i.id i.amount %}">Make Payment</a>
+                        
+                        {% elif i.payment_status == 1 %}
+
+                            <span class="status status-paid">paid</span>
+                        {% else %}
+                              <span class="status status-pending">payment pending</span>
+                        {% endif %}
+                        
+                        {% if i.work_upload and i.payment_status == 1 %}
+                            <a class="action-btn work-btn" href="{% url 'upload_workview' i.id %}">View Work</a>
+                        {% else %}
+                            <span class="status status-pending">Work Pending</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+{% endblock %}

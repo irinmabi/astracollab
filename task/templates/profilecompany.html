@@ -1,0 +1,429 @@
+{% extends 'headercompany.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Registration</title>
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --accent-color: #e74c3c;
+            --light-gray: #f8f9fa;
+            --dark-gray: #343a40;
+            --success-color: #2ecc71;
+            --error-color: #e74c3c;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        } 
+        
+        .registration-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(85, 112, 245, 0.1);
+            background: white;
+        }
+        
+        .form-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px;
+            text-align: center;
+        } 
+        
+        .form-header h2 {
+            margin: 0;
+            font-weight: 600;
+        }
+        
+        .form-body {
+            padding: 30px;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: var(--light-gray);
+        }
+        
+        .form-section h4 {
+            color: var(--dark-gray);
+            border-bottom: 2px solid var(--dark-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+        
+        .required-field::after {
+            content: " *";
+            color: var(--accent-color);
+        }
+        
+        .form-control {
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: 1px solid #ced4da;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
+        }
+        
+        /* .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--dark-color);
+            padding: 10px 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+        } */
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .alert {
+            border-radius: 6px;
+            padding: 12px 15px;
+        }
+        
+        .errorlist {
+            list-style: none;
+            padding: 0;
+            color: var(--error-color);
+            margin-top: 5px;
+            font-size: 0.9em;
+        }
+        
+        .validation-feedback {
+            font-size: 0.85em;
+            margin-top: 5px;
+            display: block;
+        }
+        
+        .valid-feedback {
+            color: var(--success-color);
+        }
+        
+        .invalid-feedback {
+            color: var(--error-color);
+        }
+        
+        .password-hint {
+            font-size: 0.8em;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .registration-container {
+                margin: 20px auto;
+            }
+            
+            .form-body {
+                padding: 20px;
+            }
+            
+            .form-section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="registration-container">
+            <!-- <div class="form-header">
+                <h2>Company Profile</h2>
+            </div> -->
+            
+            <div class="form-body">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}success{% endif %} mb-4">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                
+                <form method="post" id="registrationForm">
+                    {% csrf_token %}
+                    
+                    <!-- <div class="form-section">
+                        <h4>Login Information</h4>
+                        
+                        <div class="mb-3">
+                            <label for="id_email" class="form-label required-field">Email Address</label>
+                            {{ form1.email }}
+                            {% if form2.email.errors %}
+                                <ul class="errorlist">
+                                    {% for error in form2.email.errors %}
+                                        <li>{{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                            <small id="emailFeedback" class="validation-feedback"></small>
+                        </div>
+                        
+                         <div class="mb-3">
+                            <label for="id_password" class="form-label required-field">Password</label>
+                            {{ form2.password }}
+                            {% if form2.password.errors %}
+                                <ul class="errorlist">
+                                    {% for error in form2.password.errors %}
+                                        <li>{{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                            <small id="passwordFeedback" class="validation-feedback"></small>
+                            <div class="password-hint">
+                                Password must contain at least 8 characters, including uppercase, lowercase, number, and special character
+                            </div>
+                        </div> 
+                    </div> -->
+                    
+                    <div class="form-section">
+                        
+                         <div class="mb-3">
+                            <label for="id_email" class="form-label required-field">Email Address</label>
+                            {{ form1.email }}
+                            {% if form2.email.errors %}
+                                <ul class="errorlist">
+                                    {% for error in form2.email.errors %}
+                                        <li>{{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                            <small id="emailFeedback" class="validation-feedback"></small>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="id_Business_category" class="form-label required-field">Business Category</label>
+                            {{ form.Business_category }}
+                            {% if form.Business_category.errors %}
+                                <ul class="errorlist">
+                                    {% for error in form.Business_category.errors %}
+                                        <li>{{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="id_Business_name" class="form-label required-field">Business Name</label>
+                            {{ form.Business_name }}
+                            {% if form.Business_name.errors %}
+                                <ul class="errorlist">
+                                    {% for error in form.Business_name.errors %}
+                                        <li>{{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                            <small id="businessNameFeedback" class="validation-feedback"></small>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="id_contact_no" class="form-label required-field">Contact Number</label>
+                            {{ form.contact_no }}
+                            {% if form.contact_no.errors %}
+                                <ul class="errorlist">
+                                    {% for error in form.contact_no.errors %}
+                                        <li>{{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                            <small id="contactFeedback" class="validation-feedback"></small>
+                        </div>
+                        
+                        <div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_State" class="form-label required-field">State</label>
+                                {{ form.State }}
+                                {% if form.State.errors %}
+                                    <ul class="errorlist">
+                                        {% for error in form.State.errors %}
+                                            <li>{{ error }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="id_District" class="form-label required-field">District</label>
+                                {{ form.District }}
+                                {% if form.District.errors %}
+                                    <ul class="errorlist">
+                                        {% for error in form.District.errors %}
+                                            <li>{{ error }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                            </div>
+                            <div class="form-group">
+                            <label for="id_cin" class="form-label required-field">CIN (Company Identification Number)</label>
+                            {{ form.cin }}
+                            {% if form.cnn.errors %}
+                                    <ul class="errorlist">
+                                        {% for error in form.cnn.errors %}
+                                            <li>{{ error }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                        </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-dark btn-lg">
+                            Submit
+                        </button>
+                    </div>
+                    
+                    
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const validators = [];
+        
+            // Reusable validation function
+            function handleValidation(input, pattern, validMsg, invalidMsg, feedbackElement) {
+                function validate() {
+                    const value = input.value.trim();
+                    if (!value) {
+                        feedbackElement.textContent = '❌ This field is required';
+                        feedbackElement.className = 'validation-feedback invalid-feedback';
+                        return false;
+                    } else if (!pattern.test(value)) {
+                        feedbackElement.textContent = '❌ ' + invalidMsg;
+                        feedbackElement.className = 'validation-feedback invalid-feedback';
+                        return false;
+                    } else {
+                        feedbackElement.textContent = '✅ ' + validMsg;
+                        feedbackElement.className = 'validation-feedback valid-feedback';
+                        return true;
+                    }
+                }
+        
+                input.addEventListener('input', validate);
+                input.addEventListener('blur', validate);
+                validators.push(validate);
+            }
+        
+            // Email validation
+            const emailInput = document.querySelector('input[name="email"]');
+            const emailFeedback = document.getElementById('emailFeedback');
+            if (emailInput) {
+                handleValidation(
+                    emailInput,
+                    /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                    'Valid email address',
+                    'Please enter a valid email address',
+                    emailFeedback
+                );
+            }
+        
+            // Password validation
+            const passwordInput = document.querySelector('input[name="password"]');
+            const passwordFeedback = document.getElementById('passwordFeedback');
+            if (passwordInput) {
+                handleValidation(
+                    passwordInput,
+                    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/,
+                    'Strong password',
+                    'Must include uppercase, lowercase, number, and special character',
+                    passwordFeedback
+                );
+            }
+        
+            // Business name validation
+            const businessNameInput = document.querySelector('input[name="Business_name"]');
+            const businessNameFeedback = document.getElementById('businessNameFeedback');
+            if (businessNameInput) {
+                handleValidation(
+                    businessNameInput,
+                    /^[A-Za-z0-9 &.,-]+$/,
+                    'Valid business name',
+                    'Only letters, numbers, spaces, and basic punctuation allowed',
+                    businessNameFeedback
+                );
+            }
+        
+            // Contact number validation
+            const contactInput = document.querySelector('input[name="contact_no"]');
+            const contactFeedback = document.getElementById('contactFeedback');
+            if (contactInput) {
+                handleValidation(
+                    contactInput,
+                    /^\d{10}$/,
+                    'Valid phone number',
+                    'Please enter a 10-digit phone number',
+                    contactFeedback
+                );
+            }
+        
+            // Form submission handler
+            const form = document.getElementById('registrationForm');
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    let isValid = true;
+                    
+                    // Run all validators
+                    validators.forEach(validateFn => {
+                        if (!validateFn()) isValid = false;
+                    });
+                    
+                    // Check required selects
+                    const requiredSelects = ['Business_category', 'State', 'District'];
+                    requiredSelects.forEach(selectName => {
+                        const select = document.querySelector(`select[name="${selectName}"]`);
+                        if (select && select.value === "") {
+                            isValid = false;
+                            const feedback = document.createElement('small');
+                            feedback.textContent = '❌ This field is required';
+                            feedback.className = 'validation-feedback invalid-feedback';
+                            if (!select.nextElementSibling.classList.contains('invalid-feedback')) {
+                                select.parentNode.insertBefore(feedback, select.nextSibling);
+                            } else {
+                                select.nextElementSibling.textContent = '❌ This field is required';
+                            }
+                        }
+                    });
+                    
+                    if (!isValid) {
+                        e.preventDefault();
+                        // Scroll to first error
+                        const firstError = document.querySelector('.invalid-feedback');
+                        if (firstError) {
+                            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+{% endblock %}

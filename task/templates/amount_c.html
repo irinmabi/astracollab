@@ -1,0 +1,180 @@
+{% extends 'headerleader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Work Amount</title>
+    <style>
+        /* body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        } */
+        .container_yu {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #495057;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input[type="number"]:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        small {
+            display: block;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+        .error {
+            color: #e74c3c;
+        }
+        .success {
+            color: #27ae60;
+        }
+        .info-text {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        .currency-symbol {
+            position: relative;
+        }
+        .currency-symbol::before {
+            content: "₹";
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+        .currency-input {
+            padding-left: 30px !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container_yu">
+        <h1>Set Work Amount</h1>
+        
+        <form method="post" id="amountForm">
+            {% csrf_token %}
+            
+            <div class="form-group currency-symbol">
+                <label for="id_amount">Amount:</label>
+                {{ form.amount }}
+                <small id="amountFeedback"></small>
+                {% if form.amount.errors %}
+                    <small class="error">{{ form.amount.errors.0 }}</small>
+                {% endif %}
+                <p class="info-text">Enter the approved amount for this work assignment</p>
+            </div>
+            
+            <button type="submit" class="btn">Save Amount</button>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const amountInput = document.querySelector('#id_amount');
+            const feedback = document.getElementById('amountFeedback');
+            
+            // Add currency class to input
+            if (amountInput) {
+                amountInput.classList.add('currency-input');
+            }
+            
+            function validateAmount() {
+                const value = amountInput.value.trim();
+                if (!value) {
+                    feedback.textContent = '❌ This field is required';
+                    feedback.className = 'error';
+                    return false;
+                } else if (isNaN(value) || parseFloat(value) <= 0) {
+                    feedback.textContent = '❌ Amount must be a positive number';
+                    feedback.className = 'error';
+                    return false;
+                } else if (parseFloat(value) > 1000000) {
+                    feedback.textContent = '❌ Amount cannot exceed ₹10,00,000';
+                    feedback.className = 'error';
+                    return false;
+                } else if (!/^\d+(\.\d{1,2})?$/.test(value)) {
+                    feedback.textContent = '❌ Maximum 2 decimal places allowed';
+                    feedback.className = 'error';
+                    return false;
+                } else {
+                    feedback.textContent = '✅ Valid amount';
+                    feedback.className = 'success';
+                    return true;
+                }
+            }
+            
+            if (amountInput) {
+                amountInput.addEventListener('input', validateAmount);
+                amountInput.addEventListener('blur', validateAmount);
+                
+                // Validate on load if there's existing value
+                if (amountInput.value.trim() !== '') {
+                    validateAmount();
+                }
+            }
+            
+            const form = document.getElementById('amountForm');
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    if (!validateAmount()) {
+                        e.preventDefault();
+                        alert("Please correct the amount before submitting.");
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+{% endblock %}

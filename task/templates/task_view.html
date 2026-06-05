@@ -1,39 +1,298 @@
+{% extends 'headerleader.html' %}
+{% block content %}
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Task Allocation</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary: #1e40af;
+            --accent: #60a5fa;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #dc2626;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark);
+            line-height: 1.5;
+        }
+        
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .dashboard-header {
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin: 0;
+        }
+        
+        .task-table {
+            width: 100%;
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        
+        .task-table thead th {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-weight: 500;
+            position: sticky;
+            top: 0;
+        }
+        
+        .task-table tbody tr {
+            transition: background-color 0.2s;
+        }
+        
+        .task-table tbody tr:nth-child(even) {
+            background-color: var(--light);
+        }
+        
+        .task-table tbody tr:hover {
+            background-color: #f0f4ff;
+        }
+        
+        .task-table td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--light-gray);
+            vertical-align: middle;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .status-completed {
+            background-color: #d1fae5;
+            color: var(--success);
+        }
+        
+        .status-pending {
+            background-color: #fef3c7;
+            color: var(--warning);
+        }
+        
+        .status-rejected {
+            background-color: #fee2e2;
+            color: var(--danger);
+        }
+        
+        .action-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-size: 0.875rem;
+            text-align: center;
+            transition: all 0.2s;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        
+        .primary-btn {
+            background-color: var(--primary);
+            color: white;
+            border: 1px solid var(--primary);
+        }
+        
+        .primary-btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-1px);
+        }
+        
+        .secondary-btn {
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid var(--light-gray);
+        }
+        
+        .secondary-btn:hover {
+            background-color: var(--light);
+            border-color: var(--gray);
+        }
+        
+        .success-btn {
+            background-color: var(--success);
+            color: white;
+            border: 1px solid var(--success);
+        }
+        
+        .warning-btn {
+            background-color: var(--warning);
+            color: white;
+            border: 1px solid var(--warning);
+        }
+        
+        .danger-btn {
+            background-color: var(--danger);
+            color: white;
+            border: 1px solid var(--danger);
+        }
+        
+        .action-icon {
+            width: 1rem;
+            height: 1rem;
+            margin-right: 0.5rem;
+        }
+        
+        .no-work {
+            color: var(--gray);
+            font-style: italic;
+            font-size: 0.875rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .table-container {
+                overflow-x: auto;
+                border-radius: 0.5rem;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            }
+            
+            .task-table {
+                min-width: 1200px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-container {
+                padding: 0 1rem;
+            }
+            
+            .action-group {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
 <body>
-    <center>
-    <hl>Task Allocated</hl>
-    <table border="1">
-        <tr>
-            <th>Task name</th>
-            <th>Description</th>
-            <th>End date</th>
-            <th>Member id</th>
-            <th>Leader id</th>
-            <th>Current date</th>
-            <th>Complete status</th>
-        </tr>
-        {% for i in user4 %}
-        <tr>
-            <th>{{i.task_name}}</th>
-            <th>{{i.description}}</th>
-            <th>{{i.end_date}}</th>
-            <th>{{i.teamleader_id}}</th>
-            <th>{{i.member_id}}</th>
-            <th>{{i.current_date}}</th>
-            <td>
-                {% if i.complete_status == 1 %}   
-                    cancelled
-                {% endif %}
-            </td>
-            <th><a href="{% url 'edit' i.id %}">edit</a></th>
-            <th><a href="{% url 'delete' i.id %}">delete</a></th>
-        </tr>
-        {% endfor %}
-    </table>
-    </center>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Task Allocation</h1>
+        </div>
+        
+        <div class="table-container">
+            <table class="task-table">
+                <thead>
+                    <tr>
+                        <th>Work</th>
+                        <th>Task Name</th>
+                        <th>Task Details</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Member</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in user4 %}
+                    <tr>
+                        <td>{{i.work}}</td>
+                        <td>{{i.task}}</td>
+                        <td>{{i.task.task_description}}</td>
+                        <td>{{i.current_date}}</td>
+                        <td>{{i.end_date}}</td>
+                        <td>{{i.member_id}}</td>
+                        <td>
+                            <span class="status-badge {% if i.complete_status == 1 %}status-completed{% else %}status-pending{% endif %}">
+                                {% if i.complete_status == 1 %}Completed{% else %}Pending{% endif %}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-group">
+                                <div>
+                                    <a class="action-btn warning-btn" href="{% url 'edit' i.id %}">
+                                        <svg class="action-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                        </svg>
+                                        Edit
+                                    </a>
+                                    <a class="action-btn danger-btn" href="{% url 'delete' i.id %}">
+                                        <svg class="action-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        </svg>
+                                        Delete
+                                    </a>
+                                </div>
+                                <a class="action-btn primary-btn" href="{% url 'task_progress' i.id %}">
+                                    <svg class="action-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                    </svg>
+                                    View Progress
+                                </a>
+                                {% if i.work_upload %}
+                                    <a class="action-btn success-btn" href="{% url 'upload_workmemberview' i.id %}">
+                                        <svg class="action-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                        </svg>
+                                        View Work
+                                    </a>
+                                {% else %}
+                                    <span class="no-work">No work uploaded</span>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add confirmation for delete actions
+            document.querySelectorAll('.danger-btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (!confirm('Are you sure you want to delete this task?')) {
+                        e.preventDefault();
+                    }
+                });
+            });
+        });
+    </script>
 </body>
+</html>
+{% endblock %}

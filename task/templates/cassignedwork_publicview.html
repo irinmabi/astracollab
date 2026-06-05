@@ -1,0 +1,361 @@
+{% extends 'headerpublic.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Tracking</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #dbeafe;
+            --secondary: #1e40af;
+            --accent: #60a5fa;
+            --light: #f9fafb;
+            --dark: #1f2937;
+            --gray: #6b7280;
+            --light-gray: #f3f4f6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #dc2626;
+            --border-radius: 0.375rem;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark);
+            line-height: 1.5;
+        }
+        
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .dashboard-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin: 0;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--light-gray);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .work-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9375rem;
+            min-width: 1200px;
+        }
+        
+        .work-table thead tr {
+            background-color: var(--light);
+            text-transform: uppercase;
+            font-size: 0.8125rem;
+            letter-spacing: 0.05em;
+            color: var(--gray);
+        }
+        
+        .work-table th {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-weight: 500;
+        }
+        
+        .work-table td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--light-gray);
+            vertical-align: middle;
+        }
+        
+        .work-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .work-table tbody tr:hover {
+            background-color: var(--primary-light);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .status-accepted {
+            background-color: #d1fae5;
+            color: var(--success);
+        }
+        
+        .status-pending {
+            background-color: #fef3c7;
+            color: var(--warning);
+        }
+        
+        .status-rejected {
+            background-color: #fee2e2;
+            color: var(--danger);
+        }
+        
+        .status-completed {
+            background-color: #dbeafe;
+            color: var(--primary);
+        }
+        
+        .status-paid {
+            background-color: #dcfce7;
+            color: var(--success);
+        }
+        
+        .action-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            font-size: 0.875rem;
+            text-align: center;
+            transition: all 0.2s;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        
+        .primary-btn {
+            background-color: var(--primary);
+            color: white;
+            border: 1px solid var(--primary);
+        }
+        
+        .primary-btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-1px);
+        }
+        
+        .secondary-btn {
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid var(--light-gray);
+        }
+        
+        .secondary-btn:hover {
+            background-color: var(--light);
+            border-color: var(--gray);
+        }
+        
+        .success-btn {
+            background-color: var(--success);
+            color: white;
+            border: 1px solid var(--success);
+        }
+        
+        .danger-btn {
+            background-color: var(--danger);
+            color: white;
+            border: 1px solid var(--danger);
+        }
+        
+        .action-icon {
+            width: 1rem;
+            height: 1rem;
+            margin-right: 0.5rem;
+        }
+        
+        .amount-cell {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .dashboard-container {
+                padding: 0 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-container {
+                padding: 0 1rem;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .action-group {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Work Tracking</h1>
+        </div>
+        
+        <div class="table-container">
+            <table class="work-table">
+                <thead>
+                    <tr>
+                        <th>Work Type</th>
+                        <th>Requirement</th>
+                        <th>Date</th>
+                        <th>Company</th>
+                        <th>Applicant</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                        <th>Amount</th>
+                        <th>Payment</th>
+                        <th>Work Upload</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in user %}
+                    <tr>
+                        <td>{{i.work_type}}</td>
+                        <td>{{i.requirement}}</td>
+                        <td>{{i.current_date}}</td>
+                        <td>{{i.company_id}}</td>
+                        <td>{{i.public_id}}</td>
+                        
+                        <!-- Status Column -->
+                        <td>
+                            {% if i.accept_status == 1 %}
+                                <span class="status-badge status-accepted">Accepted</span>
+                            {% elif i.accept_status == 2 %}
+                                <span class="status-badge status-rejected">Rejected</span>
+                            {% else %}
+                                <span class="status-badge status-pending">Pending</span>
+                            {% endif %}
+                        </td>
+                        
+                        <!-- Progress Column -->
+                        <td>
+                            <div class="action-group">
+                              
+                              <a class="action-btn primary-btn" href="{% url 'download_invoice_pdf' i.id %}">
+                                    <svg class="action-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                    </svg>
+                                    Invoice
+                                </a>
+                              
+                               
+                                {% if i.paccept_status == 0 and i.accept_status == 1 %}
+                                
+                                    <a class="action-btn success-btn" href="{% url 'paccept' i.id %}">
+                                        <svg class="action-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                        Accept
+                                    </a>
+                                    <a class="action-btn danger-btn" href="{% url 'preject' i.id %}">
+                                        <svg class="action-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                        </svg>
+                                        Reject
+                                    </a>
+                                {% elif i.paccept_status == 1 %}
+                                    <span class="status-badge status-accepted">Accepted</span>
+                                {% elif i.paccept_status == 2 %}
+                                    <span class="status-badge status-rejected">Rejected</span>
+                                {% else %}
+                                     <span class="status-badge status-rejected">pending</span>
+                                {% endif %}
+
+                                {% if i.accept_status == 1 and i.paccept_status == 1 %}
+                                    <a class="action-btn secondary-btn" href="{% url 'progress_companypublicview' i.id %}">
+                                        <svg class="action-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                        </svg>
+                                        Progress
+                                    </a>
+                                {% elif i.paccept_status == 2 %}
+                                    <span class="status-badge status-rejected">Rejected</span>
+                                {% else %}
+                                     <span class="status-badge status-rejected">pending</span>
+                                {% endif %}
+                            </div>
+                        </td>
+                        
+                        <!-- Amount Column -->
+                        <td class="amount-cell">
+                            {% if i.amount %}
+                                ₹{{i.amount}}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        
+                        <!-- Payment Column -->
+                        <td>
+                            {% if i.payment_status == 0 and i.amount %}
+                                <a class="action-btn primary-btn" href="{% url 'paymentcompany' i.id i.amount %}">
+                                    <svg class="action-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                                    </svg>
+                                    Pay Now
+                                </a>
+                            {% elif i.payment_status == 1 %}
+                                <span class="status-badge status-paid">Paid</span>
+                            {% else %}
+                                <span class="status-badge status-pending">Pending</span>
+                            {% endif %}
+                        </td>
+                        
+                        <!-- Work Upload Column -->
+                        <td>
+                            {% if i.payment_status == 1 and i.work_upload %}
+                                <a class="action-btn secondary-btn" href="{% url 'c_upload_workview' i.id %}">
+                                    <svg class="action-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                    View Work
+                                </a>
+                            {% else %}
+                                <span class="status-badge status-pending">Not Available</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
+{% endblock %}

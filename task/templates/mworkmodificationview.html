@@ -1,0 +1,184 @@
+{% extends 'headermember.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Submissions</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary: #1e40af;
+            --accent: #60a5fa;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --danger: #dc2626;
+            --warning: #f59e0b;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark);
+            line-height: 1.5;
+        }
+        
+        .submissions-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submissions-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0.5rem;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+        
+        .submissions-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            text-align: center;
+        }
+        
+        .submissions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .submissions-table thead tr {
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            color: white;
+        }
+        
+        .submissions-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 500;
+        }
+        
+        .submissions-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--light-gray);
+            vertical-align: middle;
+        }
+        
+        .submissions-table tbody tr {
+            transition: all 0.2s;
+        }
+        
+        .submissions-table tbody tr:nth-of-type(even) {
+            background-color: rgba(241, 245, 249, 0.5);
+        }
+        
+        .submissions-table tbody tr:last-of-type {
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .submissions-table tbody tr:hover {
+            background-color: rgba(96, 165, 250, 0.1);
+        }
+        
+        .action-btn {
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .download-btn {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .download-btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .no-file {
+            color: var(--gray);
+            font-style: italic;
+        }
+        
+        .modification-text {
+            max-width: 300px;
+            word-wrap: break-word;
+        }
+        
+        @media (max-width: 768px) {
+            .submissions-container {
+                padding: 1rem;
+                margin: 1rem;
+            }
+            
+            .submissions-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="submissions-container">
+        <h1 class="submissions-title">Your Work Submissions</h1>
+        <div class="table-container">
+            <table class="submissions-table">
+                <thead>
+                    <tr>
+                        <th>Work Type</th>
+                        <th>Uploaded Work</th>
+                        <th>Modification Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in user %}
+                    <tr>
+                        <td>{{i.work}}</td>
+                        <td>
+                            {% if i.work_upload %}
+                                <a class="action-btn download-btn" href="../media/{{ i.work_upload }}" download>Download Work</a>
+                            {% else %}
+                                <span class="no-file">No file submitted</span>
+                            {% endif %}
+                        </td>
+                        <td class="modification-text">
+                            {% if i.modification %}
+                                {{i.modification}}
+                            {% else %}
+                                No modifications requested
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
+{% endblock %}

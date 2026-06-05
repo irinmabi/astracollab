@@ -1,19 +1,376 @@
+{% extends 'headermember.html' %}
+{% block content %}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Team Member Registration</title>
+    <style>
+        /* body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        } */
+        .container_yu {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 10px;
+        } 
+        button:hover {
+            background-color: #45a049;
+        }
+        small {
+            margin-top: 5px;
+            display: block;
+            font-size: 14px;
+        }
+        .form-section {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .form-section h2 {
+            color: #444;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .errorlist {
+            color: red;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            font-size: 14px;
+        }
+    </style>
 </head>
 <body>
-    <center>
-    <hl>Member Profile</hl>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        {{ form1.as_p }}
-        <button type="submit">submit</button>
-    </form>
-    
-    </center>
+    <div class="container_yu">
+       
+        <form method="post" novalidate>
+            {% csrf_token %}
+            
+            <!-- Display form errors at the top -->
+            {% if form.errors or form1.errors %}
+            <div class="form-group" style="color: red; margin-bottom: 20px;">
+                <strong>Please correct the errors below:</strong>
+                {{ form.non_field_errors }}
+                {{ form1.non_field_errors }}
+            </div>
+            {% endif %}
+            
+            <!-- <div class="form-section">
+                <h3>Login Information</h3>
+                
+               
+                
+                <div class="form-group">
+                    <label for="id_password">Password:</label>
+                    <input type="password" name="password" id="id_password" required>
+                    {% if form2.password.errors %}
+                    <ul class="errorlist">
+                        {% for error in form2.password.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                    <small id="password-feedback"></small>
+                </div> 
+            </div> -->
+            
+            <div class="form-section">
+                
+                
+                 <div class="form-group">
+                    <label for="id_email">Email:</label>
+                    <input type="email" name="email" id="id_email" 
+                           value="{{ form1.email.value|default_if_none:'' }}" required>
+                    {% if form1.email.errors %}
+                    <ul class="errorlist">
+                        {% for error in form1.email.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                    <small id="email-feedback"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="id_name">Full Name:</label>
+                    <input type="text" name="name" id="id_name" 
+                           value="{{ form.name.value|default_if_none:'' }}" required>
+                    {% if form.name.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.name.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                    <small id="name-feedback"></small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_gender">Gender:</label>
+                    <select name="gender" id="id_gender" required>
+                        
+                        <option value="M" {% if form.gender.value == 'M' %}selected{% endif %}>Male</option>
+                        <option value="F" {% if form.gender.value == 'F' %}selected{% endif %}>Female</option>
+                        <option value="O" {% if form.gender.value == 'O' %}selected{% endif %}>Other</option>
+                    </select>
+                    {% if form.gender.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.gender.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                    <small id="gender-feedback"></small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_Date_of_birth">Date of Birth:</label>
+                    <input type="date" name="Date_of_birth" id="id_Date_of_birth" 
+                           value="{{ form.Date_of_birth.value|default_if_none:'' }}" required>
+                    {% if form.Date_of_birth.errors %}
+                    <ul class="errorlist">
+                        {% for error in form1.Date_of_birth.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                    <small id="dob-feedback"></small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_contact_no">Contact Number:</label>
+                    <input type="tel" name="contact_no" id="id_contact_no" 
+                           value="{{ form.contact_no.value|default_if_none:'' }}" required>
+                    {% if form.contact_no.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.contact_no.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                    <small id="contact-feedback"></small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_company_id">Company ID:</label>
+                    {{ form.company_id }}
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_teamleader">Team Leader:</label>
+                    <select name="teamleader" id="id_teamleader" required>
+                        
+                        {% for leader in form.fields.teamleader.queryset %}
+                        <option value="{{ leader.id }}" 
+                                {% if form.teamleader.value == leader.id %}selected{% endif %}>
+                            {{ leader.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                    {% if form.teamleader.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.teamleader.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                    <small id="teamleader-feedback"></small>
+                </div>
+                
+            </div>
+            
+            <div class="form-group">
+                <button class="btn btn-dark"type="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const validators = [];
+            
+            // Reusable validation function
+            function handleValidation(input, feedbackId, pattern, validMsg, invalidMsg) {
+                const feedback = document.getElementById(feedbackId);
+                
+                function validate() {
+                    const value = input.value.trim();
+                    if (!value) {
+                        feedback.textContent = '❌ This field is required';
+                        feedback.style.color = 'red';
+                        return false;
+                    } else if (!pattern.test(value)) {
+                        feedback.textContent = '❌ ' + invalidMsg;
+                        feedback.style.color = 'red';
+                        return false;
+                    } else {
+                        feedback.textContent = '✅ ' + validMsg;
+                        feedback.style.color = 'green';
+                        return true;
+                    }
+                }
+                
+                input.addEventListener('input', validate);
+                validators.push(validate);
+                return validate();
+            }
+            
+            // Name validation (letters and spaces only)
+            const nameInput = document.getElementById('id_name');
+            if (nameInput) {
+                handleValidation(
+                    nameInput,
+                    'name-feedback',
+                    /^[A-Za-z ]+$/,
+                    'Valid name',
+                    'Name must contain only letters and spaces'
+                );
+            }
+            
+            // Contact validation (10 digits)
+            const contactInput = document.getElementById('id_contact_no');
+            if (contactInput) {
+                handleValidation(
+                    contactInput,
+                    'contact-feedback',
+                    /^\d{10}$/,
+                    'Valid phone number',
+                    'Enter a valid 10-digit phone number'
+                );
+            }
+            
+            // Email validation
+            const emailInput = document.getElementById('id_email');
+            if (emailInput) {
+                handleValidation(
+                    emailInput,
+                    'email-feedback',
+                    /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                    'Valid email address',
+                    'Enter a valid email address'
+                );
+            }
+            
+            // Password validation (min 8 chars, upper, lower, number, special char)
+            const passwordInput = document.getElementById('id_password');
+            if (passwordInput) {
+                handleValidation(
+                    passwordInput,
+                    'password-feedback',
+                    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/,
+                    'Strong password',
+                    'Password must be at least 8 characters, include uppercase, lowercase, a number, and a special character'
+                );
+            }
+            
+            // Date of Birth validation (must be in the past)
+            const dobInput = document.getElementById('id_Date_of_birth');
+            if (dobInput) {
+                const feedback = document.getElementById('dob-feedback');
+                
+                function validateDOB() {
+                    const dob = new Date(dobInput.value);
+                    const today = new Date();
+                    if (!dobInput.value) {
+                        feedback.textContent = '❌ This field is required';
+                        feedback.style.color = 'red';
+                        return false;
+                    } else if (dob >= today) {
+                        feedback.textContent = '❌ Date of birth must be in the past';
+                        feedback.style.color = 'red';
+                        return false;
+                    } else {
+                        feedback.textContent = '✅ Valid date of birth';
+                        feedback.style.color = 'green';
+                        return true;
+                    }
+                }
+                
+                dobInput.addEventListener('change', validateDOB);
+                validators.push(validateDOB);
+            }
+            
+            // Required fields validation
+            const requiredFields = ['gender', 'teamleader'];
+            requiredFields.forEach(fieldName => {
+                const input = document.querySelector(`[name="${fieldName}"]`);
+                if (input) {
+                    const feedback = document.getElementById(`${fieldName}-feedback`);
+                    
+                    function validateRequired() {
+                        if (input.value.trim() === '') {
+                            feedback.textContent = '❌ This field is required';
+                            feedback.style.color = 'red';
+                            return false;
+                        } else {
+                            feedback.textContent = '';
+                            return true;
+                        }
+                    }
+                    
+                    input.addEventListener('change', validateRequired);
+                    validators.push(validateRequired);
+                }
+            });
+            
+            // Prevent form submission if any validation fails
+            const form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    let isValid = true;
+                    validators.forEach(validateFn => {
+                        if (!validateFn()) isValid = false;
+                    });
+                    
+                    if (!isValid) {
+                        e.preventDefault();
+                        alert("❌ Please fill all required fields and fix validation errors.");
+                    }
+                });
+            }
+        });
+    </script>
 </body>
 </html>
+{% endblock %}

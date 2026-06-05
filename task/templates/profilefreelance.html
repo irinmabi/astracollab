@@ -1,19 +1,314 @@
+{% extends 'headerfreelance.html' %}
+{% block content %}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Freelancer Registration</title>
+    <style>
+        /* body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        } */
+        .container_yu {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        small {
+            display: block;
+            margin-top: 5px;
+        }
+        .error {
+            color: red;
+        }
+        .success {
+            color: green;
+        }
+        .btn {
+            /* background-color: #4CAF50;
+            color: white; */
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .form-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+    </style>
 </head>
 <body>
-    <center>
-    <hl>Freelance Profile</hl>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        {{ form1.as_p }}
-        <button type="submit">submit</button>
-    </form>
-    
-    </center>
+    <div class="container_yu">
+        
+        
+        <form method="post" id="freelanceForm">
+            {% csrf_token %}
+            
+            <!-- <div class="form-section">
+                <h3>Login Information</h3>
+                
+                <div class="form-group">
+                    <label for="id_email">Email:</label>
+                    {{ form1.email }}
+                    <small id="emailFeedback"></small>
+                    {% if form1.email.errors %}
+                        <small class="error">{{ form1.email.errors.0 }}</small>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_password">Password:</label>
+                    {{ form2.password }}
+                    <small id="passwordFeedback"></small>
+                    {% if form2.password.errors %}
+                        <small class="error">{{ form2.password.errors.0 }}</small>
+                    {% endif %}
+                </div>
+            </div> -->
+            
+            <div class="form-section">
+                <!-- <center><h3>Profile</h3></center> -->
+                
+                <div class="form-group">
+                    <label for="id_email">Email:</label>
+                    {{ form1.email }}
+                    <small id="emailFeedback"></small>
+                    {% if form1.email.errors %}
+                        <small class="error">{{ form1.email.errors.0 }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_name">Full Name:</label>
+                    {{ form.name }}
+                    <small id="nameFeedback"></small>
+                    {% if form.name.errors %}
+                        <small class="error">{{ form.name.errors.0 }}</small>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_gender">Gender:</label>
+                    <select name="gender" id="id_gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="M" {% if form.gender.value == 'M' %}selected{% endif %}>Male</option>
+                        <option value="F" {% if form.gender.value == 'F' %}selected{% endif %}>Female</option>
+                        <option value="O" {% if form.gender.value == 'O' %}selected{% endif %}>Other</option>
+                    </select>
+                    {% if form.gender.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.gender.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                    <small id="gender-feedback"></small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_age">Age:</label>
+                    {{ form.age }}
+                    <small id="ageFeedback"></small>
+                    {% if form.age.errors %}
+                        <small class="error">{{ form.age.errors.0 }}</small>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_contact_no">Contact Number:</label>
+                    {{ form.contact_no }}
+                    <small id="contactFeedback"></small>
+                    {% if form.contact_no.errors %}
+                        <small class="error">{{ form.contact_no.errors.0 }}</small>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_area_involved">Area of Expertise:</label>
+                    {{ form.area_involved }}
+                    <small id="areaFeedback"></small>
+                    {% if form.area_involved.errors %}
+                        <small class="error">{{ form.area_involved.errors.0 }}</small>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <button class="btn btn-dark"type="submit" >Submit</button>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const validators = [];
+        
+            // Reusable validation function
+            function handleValidation(input, pattern, validMsg, invalidMsg, feedbackId) {
+                const feedback = document.getElementById(feedbackId);
+                
+                function validate() {
+                    const value = input.value.trim();
+                    if (!value) {
+                        feedback.textContent = '❌ This field is required';
+                        feedback.className = 'error';
+                        return false;
+                    } else if (!pattern.test(value)) {
+                        feedback.textContent = '❌ ' + invalidMsg;
+                        feedback.className = 'error';
+                        return false;
+                    } else {
+                        feedback.textContent = '✅ ' + validMsg;
+                        feedback.className = 'success';
+                        return true;
+                    }
+                }
+                
+                input.addEventListener('input', validate);
+                input.addEventListener('blur', validate);
+                validators.push(validate);
+            }
+        
+            // Email validation
+            const emailInput = document.querySelector('#id_email');
+            if (emailInput) {
+                handleValidation(
+                    emailInput,
+                    /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                    'Valid email address',
+                    'Enter a valid email address',
+                    'emailFeedback'
+                );
+            }
+        
+            // Password validation
+            const passwordInput = document.querySelector('#id_password');
+            if (passwordInput) {
+                handleValidation(
+                    passwordInput,
+                    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/,
+                    'Strong password',
+                    'Password must be at least 8 characters, include uppercase, lowercase, a number, and a special character',
+                    'passwordFeedback'
+                );
+            }
+        
+            // Name validation
+            const nameInput = document.querySelector('#id_name');
+            if (nameInput) {
+                handleValidation(
+                    nameInput,
+                    /^[A-Za-z ]+$/,
+                    'Valid name',
+                    'Name must contain only letters and spaces',
+                    'nameFeedback'
+                );
+            }
+        
+            // Contact number validation
+            const contactInput = document.querySelector('#id_contact_no');
+            if (contactInput) {
+                handleValidation(
+                    contactInput,
+                    /^\d{10}$/,
+                    'Valid phone number',
+                    'Enter a valid 10-digit phone number',
+                    'contactFeedback'
+                );
+            }
+        
+            // Age validation
+            const ageInput = document.querySelector('#id_age');
+            if (ageInput) {
+                handleValidation(
+                    ageInput,
+                    /^(1[8-9]|[2-5]\d|60)$/,
+                    'Valid age (18-60)',
+                    'Age must be between 18 and 60',
+                    'ageFeedback'
+                );
+            }
+        
+            // Required fields validation
+            const requiredFields = [
+                { input: document.querySelector('#id_gender'), feedbackId: 'genderFeedback' },
+                { input: document.querySelector('#id_area_involved'), feedbackId: 'areaFeedback' }
+            ];
+            
+            requiredFields.forEach(field => {
+                if (field.input) {
+                    const feedback = document.getElementById(field.feedbackId);
+                    
+                    function validate() {
+                        if (field.input.value.trim() === '') {
+                            feedback.textContent = '❌ This field is required';
+                            feedback.className = 'error';
+                            return false;
+                        } else {
+                            feedback.textContent = '✅ Valid';
+                            feedback.className = 'success';
+                            return true;
+                        }
+                    }
+                    
+                    field.input.addEventListener('change', validate);
+                    validators.push(validate);
+                }
+            });
+        
+            // Prevent form submission if any validation fails
+            const form = document.getElementById('freelanceForm');
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    let isValid = true;
+                    validators.forEach(validateFn => {
+                        if (!validateFn()) isValid = false;
+                    });
+                    if (!isValid) {
+                        e.preventDefault();
+                        alert("❌ Please fill all required fields and fix validation errors.");
+                    }
+                });
+            }
+        });
+    </script>
 </body>
 </html>
+{% endblock %}

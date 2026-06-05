@@ -1,0 +1,141 @@
+{% extends 'headerfreelance.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Amount</title>
+    <style>
+        /* body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        } */
+        .container_yu {
+            max-width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        small {
+            display: block;
+            margin-top: 5px;
+        }
+        .error {
+            color: #e74c3c;
+        }
+        .success {
+            color: #2ecc71;
+        }
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        .info-text {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container_yu">
+        <h1>Set Work Amount</h1>
+        
+        <form method="post" id="amountForm">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="id_amount">Amount (₹):</label>
+                {{ form.amount }}
+                <small id="amountFeedback"></small>
+                {% if form.amount.errors %}
+                    <small class="error">{{ form.amount.errors.0 }}</small>
+                {% endif %}
+                <p class="info-text">Enter the amount for this work assignment</p>
+            </div>
+            
+            <button type="submit" class="btn">Save Amount</button>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const amountInput = document.querySelector('#id_amount');
+            const feedback = document.getElementById('amountFeedback');
+            
+            function validateAmount() {
+                const value = amountInput.value.trim();
+                if (!value) {
+                    feedback.textContent = '❌ This field is required';
+                    feedback.className = 'error';
+                    return false;
+                } else if (isNaN(value) || parseFloat(value) <= 0) {
+                    feedback.textContent = '❌ Amount must be a positive number';
+                    feedback.className = 'error';
+                    return false;
+                } else if (parseFloat(value) > 100000) {
+                    feedback.textContent = '❌ Amount cannot exceed ₹1,00,000';
+                    feedback.className = 'error';
+                    return false;
+                } else {
+                    feedback.textContent = '✅ Valid amount';
+                    feedback.className = 'success';
+                    return true;
+                }
+            }
+            
+            amountInput.addEventListener('input', validateAmount);
+            amountInput.addEventListener('blur', validateAmount);
+            
+            const form = document.getElementById('amountForm');
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    if (!validateAmount()) {
+                        e.preventDefault();
+                        alert("❌ Please enter a valid amount before submitting.");
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+{% endblock %}
